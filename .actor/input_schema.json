@@ -1,1 +1,116 @@
-
+{
+  "title": "Lead Yield Auditor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "datasetId": {
+      "title": "Apify Dataset ID",
+      "type": "string",
+      "description": "Optional ID of an existing Apify dataset containing raw lead records.",
+      "editor": "textfield"
+    },
+    "records": {
+      "title": "JSON Lead Records",
+      "type": "array",
+      "description": "Optional array of raw lead objects to audit.",
+      "editor": "json",
+      "items": {
+        "type": "object"
+      }
+    },
+    "csvText": {
+      "title": "CSV Lead Records",
+      "type": "string",
+      "description": "Optional CSV text (including header row) for smaller lead datasets.",
+      "editor": "textarea"
+    },
+    "campaignSpendUsd": {
+      "title": "Campaign Spend (USD)",
+      "type": "number",
+      "description": "Optional total spend in USD used to acquire the raw leads. Enables Cost per Usable Lead calculation.",
+      "minimum": 0
+    },
+    "requiredFields": {
+      "title": "Required Fields",
+      "type": "array",
+      "description": "Fields that must be present (and format-valid when applicable) for a lead to be classified as usable.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "companyName",
+        "email"
+      ]
+    },
+    "minCompletenessThreshold": {
+      "title": "Minimum Completeness Threshold (%)",
+      "type": "number",
+      "description": "Completeness percentage threshold (0 to 100) required for a record to be marked as complete.",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 75
+    },
+    "maxRecords": {
+      "title": "Maximum Records",
+      "type": "integer",
+      "description": "Optional cap on the total number of records read and audited during the run.",
+      "minimum": 1
+    },
+    "duplicatePreference": {
+      "title": "Duplicate-Removal Preference",
+      "type": "string",
+      "description": "How duplicate leads are handled: 'remove' rejects duplicate records, 'flag_only' keeps usable duplicates while flagging them, or 'keep_all' keeps them without rejecting for duplication.",
+      "editor": "select",
+      "enum": [
+        "remove",
+        "flag_only",
+        "keep_all"
+      ],
+      "enumTitles": [
+        "Remove duplicates (reject duplicate leads)",
+        "Flag only (keep usable records, mark isDuplicate)",
+        "Keep all (do not reject for duplication)"
+      ],
+      "default": "remove"
+    },
+    "readBatchSize": {
+      "title": "Read Batch Size",
+      "type": "integer",
+      "description": "Number of records fetched per page when reading from an Apify dataset.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 500
+    },
+    "writeBatchSize": {
+      "title": "Write Batch Size",
+      "type": "integer",
+      "description": "Number of records pushed per batch to cleaned, rejected, and duplicate datasets.",
+      "minimum": 1,
+      "maximum": 2000,
+      "default": 250
+    },
+    "cleanedDatasetName": {
+      "title": "Cleaned Dataset Name",
+      "type": "string",
+      "description": "Name of the Apify dataset receiving usable leads.",
+      "editor": "textfield",
+      "default": "lead-yield-cleaned"
+    },
+    "rejectedDatasetName": {
+      "title": "Rejected Dataset Name",
+      "type": "string",
+      "description": "Name of the Apify dataset receiving rejected leads and rejection reasons.",
+      "editor": "textfield",
+      "default": "lead-yield-rejected"
+    },
+    "duplicatesDatasetName": {
+      "title": "Duplicates Dataset Name",
+      "type": "string",
+      "description": "Name of the Apify dataset receiving detected duplicate records.",
+      "editor": "textfield",
+      "default": "lead-yield-duplicates"
+    }
+  },
+  "required": []
+}
