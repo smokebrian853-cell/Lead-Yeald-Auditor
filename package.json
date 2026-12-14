@@ -1,1 +1,17 @@
-
+{
+  "name": "lead-yield-auditor",
+  "version": "1.0.0",
+  "description": "Apify Actor that audits raw business lead datasets, detects duplicates, validates contact formats, scores completeness, calculates cost per usable lead, and generates BI outputs.",
+  "type": "module",
+  "main": "main.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  },
+  "scripts": {
+    "start": "node main.js"
+  },
+  "license": "ISC"
+}
