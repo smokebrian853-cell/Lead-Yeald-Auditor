@@ -1,1 +1,20 @@
-
+{
+  "actorSpecification": 1,
+  "name": "lead-yield-auditor",
+  "title": "Lead Yield Auditor",
+  "description": "Audits raw business lead datasets on Apify: detects duplicates, checks missing fields and contact formats, scores completeness, classifies usable vs. rejected leads with reasons, computes cost per usable lead, and outputs cleaned, rejected, duplicate, and HTML BI report artifacts.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Audit Summary",
+      "description": "Stores the comprehensive run summary, metrics, cost intelligence, duplicate report, and rejection reasons summary.",
+      "fields": {}
+    }
+  }
+}
